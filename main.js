@@ -1,0 +1,61 @@
+let username = document.querySelector("#username");
+let email = document.querySelector("#email");
+let password = document.querySelector("#password");
+let password2 = document.querySelector("#password2");
+let form = document.querySelector("#form");
+
+function showError(input, message) {
+    const formControl = input.parentElement;
+    formControl.className = "form-control error";
+
+    const small = formControl.querySelector("small");
+    small.innerText = message;
+}
+
+function showSuccess(input) {
+    const formControl = input.parentElement;
+    formControl.className = "form-control success";
+}
+
+function checkEmail(input) {
+    const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    if(re.test(input.value)){
+        showSuccess(input);
+    } else {
+        showError(input, "Email is not valid");
+    }
+}
+
+function checkInputLength(input, min, max){
+    if(input.value.length < min ){
+        showError(input, `${GetFieldName(input)} must be at least ${min} characters`);
+    } else if(input.value.length > max){
+        showError(input, `${GetFieldName(input)} must be less than ${max} characters`);
+    } else {
+        showSuccess(input);
+    }
+}
+
+
+
+function GetFieldName(input){
+    return input.id.charAt(0).toUpperCase() + input.id.slice(1);
+}
+
+
+function checkPassWordMatch(input1, input2) {
+    if (input1.value !== input2.value) {
+        showError(input2, "Passwords do not match");
+    }
+}
+
+
+
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    checkInputLength(username, 3, 20);
+    checkInputLength(password, 6, 30);
+    checkEmail(email);
+    checkPassWordMatch(password, password2);
+})
